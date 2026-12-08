@@ -1,39 +1,37 @@
-import ollama
+import streamlit as st
+from google import genai
 
 
 def generate_ai_response(prompt):
 
-    response = ollama.chat(
-        model="llama3.2:3b",
-        messages=[
-            {
-                "role": "system",
-                "content": (
-                    "You are a professional business operations assistant. "
-                    "Give concise, accurate and friendly responses. "
-                    "Never invent prices, discounts, product features or availability. "
-                    "Use only the information provided in the prompt. "
-                    "Keep customer responses within 80 words. "
-                    "Give clear, polite, concise and helpful responses."
-                )
-            },
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ]
-    )
+    try:
+        client = genai.Client(
+            api_key=st.secrets["GEMINI_API_KEY"]
+        )
 
-    return response["message"]["content"]
+        response = client.models.generate_content(
+           model="gemini-3.5-flash-lite",
+            contents=[
+                {
+                    "role": "user",
+                    "parts": [
+                        {
+                            "text": (
+                                "You are a professional business operations assistant. "
+                                "Give concise, accurate and friendly responses. "
+                                "Never invent prices, discounts, product features or availability. "
+                                "Use only the information provided in the prompt. "
+                                "Keep customer responses within 80 words. "
+                                "Give clear, polite, concise and helpful responses.\n\n"
+                                + prompt
+                            )
+                        }
+                    ]
+                }
+            ]
+        )
 
+        return response.text
 
-if __name__ == "__main__":
-
-    print("========== LOCAL AI ASSISTANT TEST ==========")
-
-    question = input("Ask your AI assistant something: ")
-
-    answer = generate_ai_response(question)
-
-    print("\nAI Response:")
-    print(answer)
+    except Exception as e:
+        return f"AI service error: {str(e)}"
