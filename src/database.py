@@ -1,14 +1,21 @@
 import sqlite3
-import os
+from pathlib import Path
+
+# Get the main project directory
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Create database folder
+DATA_DIR = BASE_DIR / "data"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+# Absolute database path
+DB_PATH = DATA_DIR / "business.db"
 
 
 def connect_db():
-
-    os.makedirs("data", exist_ok=True)
-
-    connection = sqlite3.connect("data/business.db")
-
+    connection = sqlite3.connect(str(DB_PATH))
     return connection
+
 
 def create_tables():
     connection = connect_db()
