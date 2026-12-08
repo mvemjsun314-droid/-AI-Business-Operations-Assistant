@@ -123,8 +123,8 @@ The objective of this project is to combine business management functionality wi
 ### 9. Sales Analytics
 ![Sales Analytics](screenshots/sales_analytics.png)
 
-### 10.Business Operator Assistant
-![Business Operator Assistant](screenshots/Business_Opt_assistant.png)
+### Business Operations Assistant
+![Business Operations Assistant](screenshots/Business_opt_assistant.png)
 
 
 ## Author
