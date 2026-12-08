@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
 
-from database import connect_db
+from database import connect_db, create_tables
 from llm_service import generate_ai_response
 from datetime import datetime
 from knowledge_assistant import load_documents, search_documents, generate_answer
@@ -210,7 +210,7 @@ page = st.sidebar.radio(
 # ==========================================
 
 if page == "Dashboard":
-
+    create_tables()
     data = get_dashboard_data()
 
     st.subheader("Business Overview")
