@@ -1,9 +1,14 @@
 import sqlite3
+import os
+
 
 def connect_db():
-    connection = sqlite3.connect("data/business.db")
-    return connection
 
+    os.makedirs("data", exist_ok=True)
+
+    connection = sqlite3.connect("data/business.db")
+
+    return connection
 
 def create_tables():
     connection = connect_db()
